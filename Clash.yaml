@@ -6,11 +6,12 @@ allow-lan: false
 mode: rule
 log-level: info
 tcp-concurrent: true
+unified-delay: true
 ipv6: false
 
 tun:
   enable: true
-  stack: mixed
+  stack: system
   auto-route: true
   auto-detect-interface: true
   strict-route: true
@@ -51,11 +52,39 @@ dns:
   nameserver:
     - 'https://cloudflare-dns.com/dns-query#🚀 节点选择'
     - 'https://dns.google/dns-query#🚀 节点选择'
+  respect-rules: true
   nameserver-policy:
+    '+.lolm.qq.com':
+      - 'https://dns.alidns.com/dns-query#DIRECT'
+      - 'https://doh.pub/dns-query#DIRECT'
+    '+.lgame.qq.com':
+      - 'https://dns.alidns.com/dns-query#DIRECT'
+      - 'https://doh.pub/dns-query#DIRECT'
+    '+.gcloudcs.com':
+      - 'https://dns.alidns.com/dns-query#DIRECT'
+      - 'https://doh.pub/dns-query#DIRECT'
+    '+.gcloudsdk.com':
+      - 'https://dns.alidns.com/dns-query#DIRECT'
+      - 'https://doh.pub/dns-query#DIRECT'
+    '+.qq.com':
+      - 'https://dns.alidns.com/dns-query#DIRECT'
+      - 'https://doh.pub/dns-query#DIRECT'
+    '+.tencent.com':
+      - 'https://dns.alidns.com/dns-query#DIRECT'
+      - 'https://doh.pub/dns-query#DIRECT'
+    '+.tencent-cloud.net':
+      - 'https://dns.alidns.com/dns-query#DIRECT'
+      - 'https://doh.pub/dns-query#DIRECT'
+    '+.myqcloud.com':
+      - 'https://dns.alidns.com/dns-query#DIRECT'
+      - 'https://doh.pub/dns-query#DIRECT'
     '+.xhscdn.com':
       - 'https://dns.alidns.com/dns-query#DIRECT'
       - 'https://doh.pub/dns-query#DIRECT'
     '+.xiaohongshu.com':
+      - 'https://dns.alidns.com/dns-query#DIRECT'
+      - 'https://doh.pub/dns-query#DIRECT'
+    'rule-set:china-domain':
       - 'https://dns.alidns.com/dns-query#DIRECT'
       - 'https://doh.pub/dns-query#DIRECT'
   direct-nameserver:
@@ -77,6 +106,15 @@ dns:
     - '*.icloud-content.com'
     - '*.apple-cloudkit.com'
     - '*.cdn-apple.com'
+    - '+.lolm.qq.com'
+    - '+.lgame.qq.com'
+    - '+.gcloudcs.com'
+    - '+.gcloudsdk.com'
+    - '+.ieg.tencent-cloud.net'
+    - '+.tencent-cloud.net'
+    - '+.myqcloud.com'
+    - '+.ace-anti.com'
+    - '+.tpns.tencent.com'
 
 proxy-providers:
   subscription:
@@ -332,6 +370,11 @@ rules:
   - AND,((NETWORK,UDP),(DST-PORT,19302-19309)),🛡️ WebRTC
   # Reject before 国内服务 / china / china-domain / GEOIP,CN / MATCH.
   - DOMAIN,dm.wo.com.cn,REJECT
+  # Keep Tencent / League of Legends: Wild Rift battle & voice traffic direct.
+  - DOMAIN-SUFFIX,lolm.qq.com,🔒 国内服务
+  - DOMAIN-SUFFIX,lgame.qq.com,🔒 国内服务
+  - DOMAIN-SUFFIX,gcloudcs.com,🔒 国内服务
+  - DOMAIN-SUFFIX,gcloudsdk.com,🔒 国内服务
   # Grok Bot attachment storage is unreliable through the current proxy path.
   - DOMAIN,agent-stores.s3.us-east-1.amazonaws.com,DIRECT
   - DOMAIN,localhost.weixin.qq.com,DIRECT
@@ -369,11 +412,11 @@ rules:
   - RULE-SET,HK_Banks_Direct,🏦 香港银行
   - RULE-SET,HK_Broker,📈 券商服务
   - RULE-SET,ApplePush,🍎 苹果推送
-  - RULE-SET,Apple,🍏 苹果服务
   - RULE-SET,apple-domain,🍏 苹果服务
-  - RULE-SET,china,🔒 国内服务
+  - RULE-SET,Apple,🍏 苹果服务
   - RULE-SET,china-domain,🔒 国内服务
-  - RULE-SET,global,🌍 非中国
+  - RULE-SET,china,🔒 国内服务,no-resolve
   - RULE-SET,global-domain,🌍 非中国
+  - RULE-SET,global,🌍 非中国,no-resolve
   - GEOIP,CN,🔒 国内服务
   - MATCH,🐟 漏网之鱼
