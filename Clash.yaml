@@ -92,6 +92,29 @@ dns:
     - 119.29.29.29
   direct-nameserver-follow-policy: false
   fake-ip-filter:
+    # AppleFlow: resolve Siri, APNs and PCC hosts to real addresses.
+    - 'guzzoni.apple.com'
+    - '+.guzzoni.apple.com'
+    - '+.siri.apple.com'
+    - 'dejavu.apple.com'
+    - 'sequoia.apple.com'
+    - '+.smoot.apple.com'
+    - '+.push.apple.com'
+    - 'gspe1-ssl.ls.apple.com'
+    - 'api-siri-prod.apple.com'
+    - '+.issuer.apple.com'
+    - '+.ropes.apple.com'
+    - 'mask-api.icloud.com'
+    - 'mask-api.fe2.apple-dns.net'
+    - 'mask.icloud.com'
+    - 'mask-h2.icloud.com'
+    - '+.app.apple.com'
+    - '+.apple-relay.apple.com'
+    - 'apple-relay.mask.apple-dns.net'
+    - '+.apple-relay.cloudflare.com'
+    - 'apple-carry-relay.cloudflare.com'
+    - '+.apple-relay.fastly-edge.com'
+    - '+.apple-relay.akamaized.net'
     - '*.lan'
     - '*.local'
     - '*.in-addr.arpa'
@@ -399,6 +422,11 @@ rules:
   - DOMAIN,translate.googleapis.com,📹 油管视频
   - DOMAIN,translate-pa.googleapis.com,📹 油管视频
   - RULE-SET,Google,🔍 谷歌服务
+  - DOMAIN-SUFFIX,guzzoni.apple.com,DIRECT
+  - DOMAIN-SUFFIX,siri.apple.com,DIRECT
+  - DOMAIN,dejavu.apple.com,DIRECT
+  - DOMAIN,sequoia.apple.com,DIRECT
+  - DOMAIN-SUFFIX,smoot.apple.com,DIRECT
   - RULE-SET,AI,🤖 AI 服务
   - RULE-SET,youtube,📹 油管视频
   - RULE-SET,bilibili,🔒 国内服务

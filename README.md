@@ -39,6 +39,12 @@
 6. 国内服务、非中国服务
 7. GEOIP CN 与最终兜底
 
+## Apple 智能与 Siri
+
+已合并 [AppleFlow 的 Mihomo 模板](https://github.com/Kianuni/AppleFlow/blob/main/modules/AppleFlow-Mihomo.yaml) 中的真实 IP 例外和 Siri 直连规则。普通 Siri、听写和搜索直连，在线 Siri AI 和 PCC 由共享的 `AI.list` 分流到 🤖 AI 服务。Google 和 Gemini 保留原策略，苹果推送仍可单独选择出口。
+
+升级时请同步主配置中的 `dns.fake-ip-filter` 和 `rules`，保留自己的订阅地址，再刷新 AI 规则集。建议选择支持 UDP 的美国节点。使用 OpenClash 时请检查覆写后的运行配置是否保留上述设置。
+
 ## 文件结构
 
 ```text
