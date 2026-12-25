@@ -9,6 +9,20 @@ tcp-concurrent: true
 unified-delay: true
 ipv6: false
 
+# Match Apple Relay by its handshake hostname when DNS mapping is missing.
+sniffer:
+  enable: true
+  parse-pure-ip: true
+  force-dns-mapping: false
+  override-destination: false
+  sniff:
+    TLS:
+      ports: [443]
+    QUIC:
+      ports: [443]
+  skip-domain:
+    - '+.push.apple.com'
+
 tun:
   enable: true
   stack: system

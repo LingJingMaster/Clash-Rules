@@ -43,7 +43,9 @@
 
 已合并 [AppleFlow 的 Mihomo 模板](https://github.com/Kianuni/AppleFlow/blob/main/modules/AppleFlow-Mihomo.yaml) 中的真实 IP 例外和 Siri 直连规则。普通 Siri、听写和搜索直连，在线 Siri AI 和 PCC 由共享的 `AI.list` 分流到 🤖 AI 服务。Google 和 Gemini 保留原策略，苹果推送仍可单独选择出口。
 
-升级时请同步主配置中的 `dns.fake-ip-filter` 和 `rules`，保留自己的订阅地址，再刷新 AI 规则集。建议选择支持 UDP 的美国节点。使用 OpenClash 时请检查覆写后的运行配置是否保留上述设置。
+升级时请同步主配置中的 `sniffer`、`dns.fake-ip-filter` 和 `rules`，保留自己的订阅地址，再刷新 AI 规则集。建议选择支持 UDP 的美国节点。
+
+Apple Relay 有时直接连接 IP。Mihomo 会从 443 端口的 TLS 或 QUIC 握手中识别域名，用于匹配 AI 规则，保留原始目标地址。使用 OpenClash 时，请在覆写设置中开启域名嗅探和纯 IP 嗅探，并确认运行配置中的 `sniffer.enable` 和 `sniffer.parse-pure-ip` 均为 `true`。日志中即使只显示中继 IP，也可通过 `match RuleSet(AI)` 确认分流生效。
 
 ## 文件结构
 
